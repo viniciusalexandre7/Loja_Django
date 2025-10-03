@@ -1,0 +1,24 @@
+
+{% extends "catalogo/base.html" %}
+
+{% block header %}Nossos Produtos{% endblock header %}
+
+{% block content %}
+<div class="row">
+    {% for produto in produtos %}
+    <div class="col-md-4 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ produto.nome }}</h5>
+                    <p class="card-text">{{ produto.descricao }}</p>
+                    <p class="card-text"><strong>Preço:</strong> R$ {{ produto.preco }}</p>
+                    <p class="card-text"><small>Estoque: {{ produto.estoque }}</small></p>
+                    <p><img src="{{ produto.imagem }}" alt=""></p>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+            <p>Nenhum produto cadastrado ainda.</p>
+    {% endfor %}
+</div>
+{% endblock content %}  
